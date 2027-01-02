@@ -25,3 +25,7 @@ CREATE TABLE tickets (
 
 ALTER TABLE tickets ENABLE ROW LEVEL SECURITY;
 
+ALTER  TABLE tickets ADD COLUMN description text;
+ALTER  TABLE tickets ADD COLUMN created_by uuid REFERENCES profiles;
+ALTER  TABLE tickets ADD COLUMN assignee_id uuid REFERENCES profiles;
+ALTER  TABLE tickets ADD COLUMN completed_at TIMESTAMPTZ  DEFAULT NULL;
